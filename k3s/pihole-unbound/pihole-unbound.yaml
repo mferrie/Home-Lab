@@ -79,7 +79,7 @@ spec:
           effect: NoSchedule
       containers:
         - name: pihole-unbound
-          image: mpgirro/pihole-unbound:2026.10.0
+          image: mpgirro/pihole-unbound:2026.10.0-unbound1.25.2-r2
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 443
