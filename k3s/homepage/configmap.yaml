@@ -188,7 +188,7 @@ data:
   widgets.yaml: |
     - search:
         provider: custom
-        url: https://search.internal/search?q=
+        url: http://search.internal/search?q=
         target: _blank
     - longhorn:
         expanded: true
