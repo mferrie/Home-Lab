@@ -127,7 +127,7 @@ data:
     - Media:
         - Immich:
             icon: sh-immich
-            href: https://immich.internal/
+            href: http://immich.internal/
             description: Photo storage server
             siteMonitor: http://immich-server.immich.svc.cluster.local:2283
             statusStyle: 'dot'
@@ -159,7 +159,7 @@ data:
               key: '{{HOMEPAGE_VAR_FORGEJO_KEY}}'
         - SearXNG:
             icon: sh-searxng
-            href: https://search.internal/
+            href: http://search.internal/
             description: Private search engine
             siteMonitor: http://searxng-service.searxng.svc.cluster.local:8080
             statusStyle: 'dot'
