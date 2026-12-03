@@ -10,7 +10,7 @@ singleBinary:
 
   persistence:
     enabled: true
-    storageClass: fast-ssd
+    storageClass: longhorn-ssd
     size: 100Gi
     accessModes:
       - ReadWriteOnce
