@@ -17,6 +17,15 @@ singleBinary:
     whenDeleted: Retain
     whenScaled: Retain
 
+read:
+    replicas: 0
+
+write:
+    replicas: 0
+
+backend:
+    replicas: 0
+
 # Loki configuration
 loki:
   auth_enabled: false
