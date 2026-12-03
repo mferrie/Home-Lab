@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: DaemonSet
 metadata:
   name: promtail
-  namespace: loki
+  namespace: lgtm
   labels:
     app: promtail
 spec:
