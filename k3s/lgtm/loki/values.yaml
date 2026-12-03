@@ -17,6 +17,12 @@ singleBinary:
     whenDeleted: Retain
     whenScaled: Retain
 
+chunksCache:
+    enabled: false
+
+resultsCache:
+    enabled: false
+
 read:
     replicas: 0
 
