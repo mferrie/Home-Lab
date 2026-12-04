@@ -87,9 +87,10 @@ gateway:
       gethomepage.dev/icon: "sh-loki"
       gethomepage.dev/description: "Log aggregation and exploration"
       gethomepage.dev/href: "http://loki.internal/ui/"
+      gethomepage.dev/siteMonitor: "http://loki.lgtm.svc.cluster.local"
     hosts:
       - host: loki.internal
         paths:
-          - path: /
+          - path: /ui
             pathType: Prefix
     tls: []
