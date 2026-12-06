@@ -6,18 +6,65 @@ alloy:
   configMap:
     content: |
       logging {
-        level = "info"
+        level  = "info"
         format = "logfmt"
       }
+
+      // Discover Kubernetes pods.
       discovery.kubernetes "pods" {
         role = "pod"
       }
-      loki.source.kubernetes "pods" {
+
+      // Attach Kubernetes metadata.
+      discovery.relabel "pod_logs" {
         targets = discovery.kubernetes.pods.targets
+
+        rule {
+          source_labels = ["__meta_kubernetes_namespace"]
+          target_label  = "namespace"
+        }
+
+        rule {
+          source_labels = ["__meta_kubernetes_pod_name"]
+          target_label  = "pod"
+        }
+
+        rule {
+          source_labels = ["__meta_kubernetes_pod_container_name"]
+          target_label  = "container"
+        }
+
+        rule {
+          source_labels = ["__meta_kubernetes_pod_node_name"]
+          target_label  = "node"
+        }
+
+        rule {
+          source_labels = ["__meta_kubernetes_pod_label_app_kubernetes_io_name"]
+          target_label  = "app"
+        }
+      }
+
+      // Collect container logs.
+      loki.source.kubernetes "pods" {
+        targets    = discovery.relabel.pod_logs.output
+        forward_to = [loki.process.pods.receiver]
+      }
+
+      // Add cluster metadata.
+      loki.process "pods" {
+        stage.static_labels {
+          values = {
+            cluster = "homelab",
+          }
+        }
+
         forward_to = [loki.write.local.receiver]
       }
+
+      // Forward logs to Loki.
       loki.write "local" {
         endpoint {
           url = "http://loki-gateway.lgtm.svc.cluster.local/loki/api/v1/push"
+        }
       }
-    }
