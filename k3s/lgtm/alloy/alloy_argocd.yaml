@@ -12,6 +12,9 @@ spec:
     - repoURL: https://grafana.github.io/helm-charts
       chart: alloy
       targetRevision: "1.16.0"
+      helm:
+        valueFiles:
+          - $values/k3s/lgtm/alloy/values.yaml
     - repoURL: https://codeberg.org/kaizenOramara_97/Home-Lab.git
       targetRevision: HEAD
       ref: values
