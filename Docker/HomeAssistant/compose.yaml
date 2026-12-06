@@ -18,7 +18,7 @@ services:
       - 1880:1880
     volumes:
       - ./nodered:/data
-    depends-on:
+    depends_on:
       - homeassistant
       - mosquitto
     restart: unless-stopped
