@@ -29,55 +29,6 @@ A declarative, multi-architecture Kubernetes (k3s) cluster managing 16 stateful 
     └── vikunja/            # Task and project management service
 ```
 
-## Cluster Architecture
-
-```mermaid
-flowchart TB
-    subgraph External["Network Edge & Remote Access"]
-        Client["Client Devices"] -->|Encrypted Tunnel| WG["WireGuard VPN"]
-        WG -->|LAN / VPN Traffic| MLB["MetalLB (L2 Load Balancer)"]
-    end
-
-    subgraph Cluster["Hybrid Multi-Architecture k3s Cluster (21 GB Total RAM)"]
-        subgraph Pi3["Node 1: Raspberry Pi 3 (ARM64 | 1 GB RAM | Edge & Ingress)"]
-            Traefik["Traefik Ingress Controller<br/>+ cert-manager (TLS)"]
-            DNS["Pi-hole + Unbound<br/>(Recursive DNS)"]
-        end
-
-        subgraph Dell["Node 2: Dell Latitude 7490 (x86_64 | 16 GB RAM | Primary Compute & Control Plane)"]
-            Control["k3s Control Plane & Argo CD"]
-            Forgejo["Forgejo (GitOps Source)"]
-            AppsMain["Heavy Workloads<br/>(Immich, Nextcloud, Vaultwarden, etc.)"]
-            LGTM["LGTM Observability Stack<br/>(Loki, Grafana, Tempo, Prometheus)"]
-            LH1["Longhorn Primary Storage<br/>(Wear-Levelled SSD)"]
-        end
-
-        subgraph Pi4["Node 3: Raspberry Pi 4 (ARM64 | 4 GB RAM | Compute & Storage Peer)"]
-            AppsEdge["Lightweight Workloads<br/>(Homepage, SearXNG, Mealie, Vikunja)"]
-            LH2["Longhorn Replica Peer<br/>(Wear-Levelled Storage)"]
-        end
-    end
-
-    MLB --> Traefik
-    Client -.->|DNS Queries| DNS
-    Traefik -->|HTTP/S Routing| AppsMain
-    Traefik -->|HTTP/S Routing| AppsEdge
-    Traefik -->|Dashboard Access| LGTM
-
-    Forgejo -->|Manifests & Helm Values| Control
-    Control -->|Declarative Sync| Pi3
-    Control -->|Declarative Sync| Dell
-    Control -->|Declarative Sync| Pi4
-
-    AppsMain -->|PVC Read/Write| LH1
-    AppsEdge -->|PVC Read/Write| LH2
-    LH1 <-->|"Block Replication<br/>(Pi 3 Excluded)"| LH2
-
-    LGTM -.->|Metrics, Logs & Traces| Pi3
-    LGTM -.->|Metrics, Logs & Traces| Dell
-    LGTM -.->|Metrics, Logs & Traces| Pi4
-```
-
 ## Engineering Constraints & Solutions
 
 * **Heterogeneous Node Scheduling:** Resolved architecture mismatches (ARM64 vs. AMD64) by enforcing multi-arch container image manifests and explicit node affinity and taint/toleration rules.
