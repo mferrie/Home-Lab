@@ -7,8 +7,8 @@
 ## Recovery Philosophy
 
 1. Diagnose before modifying.
-    a. Occam's Razor is essential for rapid, accurate diagnosis. Begin with the simplest hypothesis.
-    b. Change exactly one variable at a time during testing to minimize confounding variables.
+   - Occam's Razor is essential for rapid, accurate diagnosis. Begin with the simplest hypothesis.
+   - Change exactly one variable at a time during testing to minimize confounding variables.
 2. Preserve existing data whenever possible.
 3. Restore service before optimizing configuration.
 4. Verify recovery at both the infrastructure and application levels. Successful deployment does not necessarily indicate functional service.
