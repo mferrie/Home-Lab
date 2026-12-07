@@ -1,5 +1,5 @@
 ## Services Architecture
-```
+```mermaid
 flowchart TB
 
     subgraph Network["Networking and Ingress"]

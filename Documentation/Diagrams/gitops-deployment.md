@@ -1,5 +1,5 @@
 ## Deployment Architecture
-```
+```mermaid
 flowchart TB
 
     subgraph Source["Source Control - Forgejo"]

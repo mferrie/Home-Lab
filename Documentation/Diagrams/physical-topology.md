@@ -1,5 +1,5 @@
 ## Cluster Architecture
-```
+```mermaid
 flowchart TB
     Internet["Internet / External Network"]
     Clients["Client Devices"]
