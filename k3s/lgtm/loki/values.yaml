@@ -86,7 +86,7 @@ gateway:
       gethomepage.dev/group: "Infrastructure"
       gethomepage.dev/icon: "sh-loki"
       gethomepage.dev/description: "Log aggregation and exploration"
-      gethomepage.dev/href: "http://loki.internal/"
+      gethomepage.dev/href: "http://loki.internal:3100/"
       gethomepage.dev/siteMonitor: "http://loki.internal/"
     hosts:
       - host: loki.internal
