@@ -169,7 +169,10 @@ data:
             description: Recipe Manager
             siteMonitor: http://mealie-web.mealie.svc.cluster.local:9925
             statusStyle: 'dot'
-            key: '{{HOMEPAGE_VAR_MEALIE_KEY}}'
+            widget:
+              type: mealie
+              url: http://mealie.internal/
+              key: '{{HOMEPAGE_VAR_MEALIE_KEY}}'
         - Joplin:
             icon: sh-joplin
             href: http://joplin.internal
