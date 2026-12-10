@@ -173,6 +173,7 @@ data:
               type: mealie
               url: http://mealie.internal/
               key: '{{HOMEPAGE_VAR_MEALIE_KEY}}'
+              version: 2
         - Joplin:
             icon: sh-joplin
             href: http://joplin.internal
