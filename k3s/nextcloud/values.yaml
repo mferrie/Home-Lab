@@ -817,14 +817,14 @@ imaginary:
     enabled: true
     failureThreshold: 3
     successThreshold: 1
-    periodSeconds: 10
-    timeoutSeconds: 1
+    periodSeconds: 30
+    timeoutSeconds: 10
   livenessProbe:
     enabled: true
     failureThreshold: 3
     successThreshold: 1
-    periodSeconds: 10
-    timeoutSeconds: 1
+    periodSeconds: 30
+    timeoutSeconds: 10
 
   service:
     # -- Imaginary: Kubernetes Service type
