@@ -9,9 +9,9 @@ spec:
     - repoURL: https://codeberg.org/kaizenOramara_97/Home-Lab.git
       targetRevision: HEAD
       ref: values
-    - repoURL: ghcr.io/grafana-community/helm-charts
+    - repoURL: https://grafana-community.github.io/helm-charts
       chart: loki
-      targetRevision: 17.4.9
+      targetRevision: 21.6.6
       helm:
         releaseName: loki
         valueFiles:

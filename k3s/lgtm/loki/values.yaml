@@ -1,19 +1,51 @@
+# Namespace
+namespaceOverride: lgtm
+
+# Single-instance deployment
 deploymentMode: Monolithic
 
+singleBinary:
+  enabled: true
+  replicas: 1
+
+  persistence:
+    enabled: true
+    storageClass: longhorn-ssd
+    size: 100Gi
+    accessModes:
+      - ReadWriteOnce
+    whenDeleted: Retain
+    whenScaled: Retain
+
+chunksCache:
+    enabled: false
+
+resultsCache:
+    enabled: false
+
+read:
+    replicas: 0
+
+write:
+    replicas: 0
+
+backend:
+    replicas: 0
+
+# Loki configuration
 loki:
   auth_enabled: false
+
   commonConfig:
-    replication_factor: 1
     path_prefix: /var/loki
+    replication_factor: 1
+
   storage:
     type: filesystem
-    bucketNames:
-      chunks: chunks
-      ruler: ruler
-      admin: admin
     filesystem:
       chunks_directory: /var/loki/chunks
       rules_directory: /var/loki/rules
+
   schemaConfig:
     configs:
       - from: "2024-01-01"
@@ -21,37 +53,44 @@ loki:
         object_store: filesystem
         schema: v13
         index:
-          prefix: index_
+          prefix: loki_index_
           period: 24h
+
   limits_config:
     reject_old_samples: true
     reject_old_samples_max_age: 168h
-    max_cache_freshness_per_query: 10m
-    split_queries_by_interval: 15m
-    volume_enabled: true
+    ingestion_rate_mb: 32
+    ingestion_burst_size_mb: 64
+    max_streams_per_user: 50000
+    retention_period: 720h
 
-singleBinary:
-  replicas: 1
-  persistence:
+  compactor:
+    working_directory: /var/loki/compactor
+    retention_enabled: true
+    delete_request_store: filesystem
+
+  # Enable the built-in Loki UI
+  ui:
     enabled: true
-    size: 20Gi
-    storageClass: longhorn-ssd
-  affinity: {}
+    gateway:
+      enabled: true
 
-write:
-  replicas: 0
-read:
-  replicas: 0
-backend:
-  replicas: 0
-
-chunksCache:
-  enabled: false
-resultsCache:
-  enabled: false
 gateway:
   enabled: true
-lokiCanary:
-  enabled: false
-test:
-  enabled: false
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    annotations:
+      gethomepage.dev/enabled: "true"
+      gethomepage.dev/name: "Loki"
+      gethomepage.dev/group: "Infrastructure"
+      gethomepage.dev/icon: "sh-loki"
+      gethomepage.dev/description: "Log aggregation and exploration"
+      gethomepage.dev/href: "http://loki.internal/"
+      gethomepage.dev/siteMonitor: "http://loki.internal/"
+    hosts:
+      - host: loki.internal
+        paths:
+          - path: /
+            pathType: Prefix
+    tls: []

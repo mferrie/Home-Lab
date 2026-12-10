@@ -525,12 +525,12 @@ collabora:
   # setup ingress
   ingress:
     # enable ingress for collabora online
-    enabled: false
-    className: ""
+    enabled: true
+    className: "traefik"
     # please check collabora values.yaml for nginx/haproxy annotations examples
     annotations: {}
     hosts:
-      - host: chart-example.local
+      - host: collabora.internal
         paths:
           - path: /
             pathType: ImplementationSpecific
@@ -655,7 +655,7 @@ service:
 ##
 persistence:
   # Nextcloud Data (/var/www/html)
-  enabled: false
+  enabled: true
   annotations: {}
   labels: {}
   ## nextcloud data Persistent Volume Storage Class
@@ -665,7 +665,7 @@ persistence:
   ##   set, choosing the default provisioner.  (gp2 on AWS, standard on
   ##   GKE, AWS & OpenStack)
   ##
-  # storageClass: "-"
+  storageClass: "longhorn-ssd"
 
   ## A manually managed Persistent Volume and Claim
   ## Requires persistence.enabled: true
@@ -673,7 +673,7 @@ persistence:
   # existingClaim:
 
   accessMode: ReadWriteOnce
-  size: 8Gi
+  size: 50Gi
 
   # -- If defined, use a hostPath volume for nextcloud data rather than a dynamically defined PVC.
   hostPath:
@@ -716,16 +716,16 @@ priorityClassName: ""
 ##
 livenessProbe:
   enabled: true
-  initialDelaySeconds: 10
-  periodSeconds: 10
-  timeoutSeconds: 5
+  initialDelaySeconds: 30
+  periodSeconds: 30
+  timeoutSeconds: 10
   failureThreshold: 3
   successThreshold: 1
 readinessProbe:
   enabled: true
-  initialDelaySeconds: 10
-  periodSeconds: 10
-  timeoutSeconds: 5
+  initialDelaySeconds: 30
+  periodSeconds: 30
+  timeoutSeconds: 10
   failureThreshold: 3
   successThreshold: 1
 startupProbe:
@@ -817,14 +817,14 @@ imaginary:
     enabled: true
     failureThreshold: 3
     successThreshold: 1
-    periodSeconds: 10
-    timeoutSeconds: 1
+    periodSeconds: 30
+    timeoutSeconds: 10
   livenessProbe:
     enabled: true
     failureThreshold: 3
     successThreshold: 1
-    periodSeconds: 10
-    timeoutSeconds: 1
+    periodSeconds: 30
+    timeoutSeconds: 10
 
   service:
     # -- Imaginary: Kubernetes Service type
@@ -841,7 +841,7 @@ imaginary:
 ## Prometheus Exporter / Metrics
 ##
 metrics:
-  enabled: false
+  enabled: true
 
   replicaCount: 1
   # Optional: becomes NEXTCLOUD_SERVER env var in the nextcloud-exporter container.
@@ -921,11 +921,11 @@ prometheus:
   serviceMonitor:
     ## @param metrics.serviceMonitor.enabled Create ServiceMonitor Resource for scraping metrics using PrometheusOperator
     ##
-    enabled: false
+    enabled: true
 
     ## @param metrics.serviceMonitor.namespace Namespace in which Prometheus is running
     ##
-    namespace: ""
+    namespace: "lgtm"
 
     ## @param metrics.serviceMonitor.namespaceSelector The selector of the namespace where the target service is located (defaults to the release namespace)
     namespaceSelector:
@@ -951,7 +951,7 @@ prometheus:
   rules:
     # -- Deploy Prometheus Rules (Alerts) for the exporter
     # @section -- Metrics
-    enabled: false
+    enabled: true
     # -- Label on Prometheus Rules CRD Manifest
     # @section -- Metrics
     labels: {}
