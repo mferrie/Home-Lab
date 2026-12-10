@@ -171,7 +171,7 @@ data:
             statusStyle: 'dot'
             widget:
               type: mealie
-              url: http://mealie-web.mealie.svc.cluster.local:9925/api
+              url: http://mealie-web.mealie.svc.cluster.local:9925
               key: '{{HOMEPAGE_VAR_MEALIE_KEY}}'
               version: 2
         - Joplin:
