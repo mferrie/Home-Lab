@@ -80,6 +80,11 @@ spec:
                 secretKeyRef:
                   name: vikunja-key
                   key: key
+            - name: HOMEPAGE_VAR_MEALIE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: mealie-key
+                  key: key
           ports:
             - name: http
               containerPort: 3000
