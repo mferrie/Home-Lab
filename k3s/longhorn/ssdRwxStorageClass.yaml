@@ -1,0 +1,13 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: longhorn-ssd-rwx
+provisioner: driver.longhorn.io
+allowVolumeExpansion: true
+parameters:
+  dataLocality: disabled
+  nodeSelector: ssd
+  numberOfReplicas: "2"
+  shareManagerNodeSelector: "diskType=ssd"
+reclaimPolicy: Delete
+volumeBindingMode: Immediate
