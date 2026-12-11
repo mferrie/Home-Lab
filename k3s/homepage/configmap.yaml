@@ -101,7 +101,7 @@ data:
               refreshInterval: 1000
               metrics:
                   - label: Disk I/O
-                    query: sum by (node) (rate(node_disk_read_bytes_total[$__rate_interval]) + (rate(node_disk_written_bytes_total[$__rate_interval])))
+                    query: sum by (node) (rate(node_disk_read_bytes_total[__rate_interval]) + (rate(node_disk_written_bytes_total[$__rate_interval])))
                     format:
                       type: number
                       suffix: B/s
