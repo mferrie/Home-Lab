@@ -8,6 +8,6 @@ parameters:
   dataLocality: disabled
   nodeSelector: ssd
   numberOfReplicas: "2"
-  shareManagerNodeSelector: "diskType=ssd"
+  shareManagerNodeSelector: "diskType:ssd"
 reclaimPolicy: Delete
 volumeBindingMode: Immediate
