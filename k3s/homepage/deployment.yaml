@@ -88,12 +88,12 @@ spec:
             - name: HOMEPAGE_VAR_GRAFANA_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: grafana-key
+                  name: grafana
                   key: username
             - name: HOMEPAGE_VAR_GRAFANA_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: grafana-key
+                  name: grafana
                   key: password
           ports:
             - name: http
