@@ -163,4 +163,4 @@ machine-learning:
       type: persistentVolumeClaim
       size: 10Gi
       accessMode: ReadWriteMany
-      storageClass: longhorn-ssd
+      storageClass: longhorn-ssd-rwx
