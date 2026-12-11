@@ -96,25 +96,25 @@ data:
             siteMonitor: http://prometheus-server.lgtm.svc.cluster.local:9090
             statusStyle: 'dot'
             widget:
-                type: prometheusmetric
-                url: http://prometheus.internal/
-                refreshInterval: 1000
-                metrics:
-                    - label: Disk I/O
-                      query: sum by (node) (rate(node_disk_read_bytes_total[$__rate_interval]) + (rate(node_disk_written_bytes_total[$__rate_interval])))
-                      format:
-                        type: number
-                        suffix: B/s
-                    - label: Average Read Latency
-                      query: 1000 * rate(node_disk_read_time_seconds_total[5m])/rate(node_disk_reads_completed_total[5m])
-                      format:
-                        type: number
-                        suffix: ms
-                    - label: Average Write Latency
-                      query: 1000 * rate(node_disk_write_time_seconds_total[5m]) / rate(node_disk_writes_completed_total[5m])
-                      format:
-                        type: number
-                        suffix: ms
+              type: prometheusmetric
+              url: http://prometheus.internal/
+              refreshInterval: 1000
+              metrics:
+                - label: Disk I/O
+                    query: sum by (node) (rate(node_disk_read_bytes_total[$__rate_interval]) + (rate(node_disk_written_bytes_total[$__rate_interval])))
+                    format:
+                    type: number
+                    suffix: B/s
+                - label: Average Read Latency
+                    query: 1000 * rate(node_disk_read_time_seconds_total[5m])/rate(node_disk_reads_completed_total[5m])
+                    format:
+                    type: number
+                    suffix: ms
+                - label: Average Write Latency
+                    query: 1000 * rate(node_disk_write_time_seconds_total[5m]) / rate(node_disk_writes_completed_total[5m])
+                    format:
+                    type: number
+                    suffix: ms
         - ArgoCD:
             icon: sh-argo-cd
             href: https://argocd.internal/
