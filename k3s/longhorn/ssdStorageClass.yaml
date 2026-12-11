@@ -5,8 +5,9 @@ metadata:
 provisioner: driver.longhorn.io
 allowVolumeExpansion: true
 parameters:
+  dataLocality: disabled
+  nodeSelector: ssd
   numberOfReplicas: "2"
-  nodeSelector: "ssd"
-  dataLocality: "disabled"
+  shareManagerNodeSelector: "diskType=ssd"
 reclaimPolicy: Delete
 volumeBindingMode: Immediate
