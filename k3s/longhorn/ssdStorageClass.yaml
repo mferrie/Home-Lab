@@ -6,7 +6,7 @@ provisioner: driver.longhorn.io
 allowVolumeExpansion: true
 parameters:
   numberOfReplicas: "2"
-  nodeSelector: "ssd"
-  dataLocality: "disabled"
+  dataLocality: disabled
+  nodeSelector: ssd
 reclaimPolicy: Delete
 volumeBindingMode: Immediate

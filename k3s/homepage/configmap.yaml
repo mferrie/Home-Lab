@@ -77,18 +77,39 @@ data:
             description: Distributed block storage
             siteMonitor: http://longhorn-frontend.longhorn-system.svc.cluster.local
             statusStyle: 'dot'
-        - LGTM Stack:
+        - Grafana:
             icon: sh-grafana
             href: http://grafana.internal/
             description: Cluster metrics
             siteMonitor: http://grafana.lgtm.svc.cluster.local
             statusStyle: 'dot'
+            widget:
+              type: grafana
+              version: 2
+              url: http://grafana.internal
+              username: '{{HOMEPAGE_VAR_GRAFANA_USERNAME}}'
+              password: '{{HOMEPAGE_VAR_GRAFANA_PASSWORD}}'
         - Prometheus:
             icon: sh-prometheus
             href: http://prometheus.internal/
             description: Device Metrics
             siteMonitor: http://prometheus-server.lgtm.svc.cluster.local:9090
             statusStyle: 'dot'
+            widget:
+              type: prometheusmetric
+              url: http://prometheus.internal/
+              refreshInterval: 1000
+              metrics:
+                  - label: Average Read Latency
+                    query: 1000 * rate(node_disk_read_time_seconds_total[5m])/rate(node_disk_reads_completed_total[5m])
+                    format:
+                      type: number
+                      suffix: ms
+                  - label: Average Write Latency
+                    query: 1000 * rate(node_disk_write_time_seconds_total[5m]) / rate(node_disk_writes_completed_total[5m])
+                    format:
+                      type: number
+                      suffix: ms
         - ArgoCD:
             icon: sh-argo-cd
             href: https://argocd.internal/
@@ -169,6 +190,11 @@ data:
             description: Recipe Manager
             siteMonitor: http://mealie-web.mealie.svc.cluster.local:9925
             statusStyle: 'dot'
+            widget:
+              type: mealie
+              url: http://mealie-web.mealie.svc.cluster.local:9925
+              key: '{{HOMEPAGE_VAR_MEALIE_KEY}}'
+              version: 2
         - Joplin:
             icon: sh-joplin
             href: http://joplin.internal
