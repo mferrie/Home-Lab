@@ -1,0 +1,129 @@
+apiVersion: 1
+groups:
+    - orgId: 1
+      name: 10s
+      folder: Availability Alerts
+      interval: 10s
+      rules:
+        - uid: dg5rq376hhibke
+          title: Deployment Down!
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: cg50sybijjs3ke
+              model:
+                editorMode: code
+                expr: |-
+                    (
+                      max by (namespace, deployment) (
+                        kube_deployment_spec_replicas
+                      ) > 0
+                    )
+                    *
+                    on(namespace, deployment)
+                    (
+                      max by (namespace, deployment) (
+                        kube_deployment_status_replicas_available
+                      ) == bool 0
+                    )
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          annotations:
+            description: Application {{ $labels.deployment }} in namespace {{ $labels.namespace }} has zero available replicas!
+            summary: Application {{ $labels.deployment }} is down
+          isPaused: false
+          notification_settings:
+            receiver: Discord
+    - orgId: 1
+      name: 5 minute alarm
+      folder: Hardware Alerts
+      interval: 5m
+      rules:
+        - uid: ag5rnfog8ne9sf
+          title: Node Overheat
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: cg50sybijjs3ke
+              model:
+                editorMode: code
+                expr: node_hwmon_temp_celsius
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 85
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          for: 5m
+          annotations:
+            description: Node {{ $labels.instance }} has exceeded 85 degrees for over 5 minutes!
+            summary: Node {{ $labels.instance }} overheating
+          isPaused: false
+          notification_settings:
+            receiver: Discord
