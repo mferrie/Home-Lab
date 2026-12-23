@@ -45,7 +45,7 @@ spec:
       volumes:
         - name: db-data
           persistentVolumeClaim:
-            claimName: db-data
+            claimName: db-data-restored
 
 ---
 
