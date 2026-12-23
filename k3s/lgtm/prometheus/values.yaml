@@ -492,7 +492,7 @@ server:
   ## Ref: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
   ##
   nodeSelector:
-    kubernetes.io/hostname: faber.internal
+    kubernetes.io/hostname: dell-debian
 
   ## Pod affinity
   ##
