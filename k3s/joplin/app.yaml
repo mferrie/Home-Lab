@@ -1,3 +1,4 @@
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -16,34 +17,42 @@ spec:
         app: app
     spec:
       containers:
-        - env:
-            - name: APP_BASE_URL
-              value: http://joplin.internal
-            - name: APP_PORT
-              value: "22300"
-            - name: DB_CLIENT
-              value: pg
-            - name: POSTGRES_DATABASE
-              value: joplin
-            - name: POSTGRES_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                    name: joplin-database
-                    key: postgres_pw
-            - name: POSTGRES_HOST
-              value: db
-            - name: POSTGRES_PORT
-              value: "5432"
-            - name: POSTGRES_USER
-              valueFrom:
-                secretKeyRef:
-                    name: joplin-database
-                    key: postgres_user
+        - name: app
           image: joplin/server:latest
-          name: app
           ports:
             - containerPort: 22300
               protocol: TCP
+          env:
+            - name: APP_BASE_URL
+              value: http://joplin.internal
+
+            - name: APP_PORT
+              value: "22300"
+
+            - name: DB_CLIENT
+              value: pg
+
+            - name: POSTGRES_DATABASE
+              value: app
+
+            - name: POSTGRES_HOST
+              value: joplin-database-rw
+
+            - name: POSTGRES_PORT
+              value: "5432"
+
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: joplin-database-app
+                  key: username
+
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: joplin-database-app
+                  key: password
+
       restartPolicy: Always
 
 ---
@@ -57,8 +66,9 @@ metadata:
     app: app
 spec:
   ports:
-    - name: "http"
+    - name: http
       port: 22300
       targetPort: 22300
+      protocol: TCP
   selector:
     app: app
