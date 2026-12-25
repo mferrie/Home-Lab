@@ -537,10 +537,10 @@ collabora:
   resources:
     limits:
       cpu: 1000m
-      memory: 512Mi
+      memory: 1Gi
     requests:
       cpu: 500m
-      memory: 256Mi
+      memory: 512Mi
 
 ## Cronjob to execute Nextcloud background tasks
 ## ref: https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/background_jobs_configuration.html#cron
