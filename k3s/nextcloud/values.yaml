@@ -495,7 +495,8 @@ collabora:
     capabilities:
       add:
         - SYS_ADMIN
-
+    appArmorProfile:
+      type: Unconfined
   collabora:
     aliasgroups: []
 
