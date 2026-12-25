@@ -522,6 +522,9 @@ collabora:
     password: examplepass
     username: admin
 
+    nodeSelector:
+      kubernetes.io/hostname: dell-debian
+
   # setup ingress
   ingress:
     # enable ingress for collabora online
