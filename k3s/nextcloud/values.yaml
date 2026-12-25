@@ -549,7 +549,7 @@ collabora:
   # see collabora helm README.md for recommended values
   resources:
     limits:
-      cpu: 1000m
+      cpu: '1'
       memory: 512Mi
     requests:
       cpu: 500m
