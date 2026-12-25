@@ -498,7 +498,8 @@ collabora:
     appArmorProfile:
       type: Unconfined
   collabora:
-    aliasgroups: []
+    aliasgroups:
+      - host: "http://cloud.internal:80"
 
     extra_params: --o:ssl.enable=false
     server_name: collabora.internal
