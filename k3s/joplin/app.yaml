@@ -17,12 +17,7 @@ spec:
         app: app
     spec:
       containers:
-        - name: app
-          image: joplin/server:latest
-          ports:
-            - containerPort: 22300
-              protocol: TCP
-          env:
+        - env:
             - name: APP_BASE_URL
               value: http://joplin.internal
 
@@ -33,17 +28,29 @@ spec:
               value: pg
 
             - name: POSTGRES_DATABASE
+<<<<<<< HEAD
               value: app
 
             - name: POSTGRES_HOST
               value: joplin-database-rw
 
+=======
+              value: joplin
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                    name: joplin-database
+                    key: postgres_pw
+            - name: POSTGRES_HOST
+              value: db
+>>>>>>> refs/remotes/mirror/main
             - name: POSTGRES_PORT
               value: "5432"
 
             - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:
+<<<<<<< HEAD
                   name: joplin-database-app
                   key: username
 
@@ -53,6 +60,15 @@ spec:
                   name: joplin-database-app
                   key: password
 
+=======
+                    name: joplin-database
+                    key: postgres_user
+          image: joplin/server:latest
+          name: app
+          ports:
+            - containerPort: 22300
+              protocol: TCP
+>>>>>>> refs/remotes/mirror/main
       restartPolicy: Always
 
 ---
@@ -66,9 +82,8 @@ metadata:
     app: app
 spec:
   ports:
-    - name: http
+    - name: "http"
       port: 22300
       targetPort: 22300
-      protocol: TCP
   selector:
     app: app
