@@ -103,9 +103,9 @@ server:
   storagePath: ""
 
   global:
-    scrape_interval: 30s
-    scrape_timeout: 10s
-    evaluation_interval: 30s
+    scrape_interval: 10s
+    scrape_timeout: 5s
+    evaluation_interval: 10s
 
   remoteWrite: []
   remoteRead: []
@@ -287,7 +287,7 @@ server:
 
   terminationGracePeriodSeconds: 300
 
-  retention: "7d"
+  retention: "3d"
   retentionSize: "4GB"
 
 scrapeConfigs:
