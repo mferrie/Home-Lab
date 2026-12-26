@@ -183,7 +183,7 @@ server:
     annotations: {}
     existingClaim: ""
     mountPath: /data
-    size: 16Gi
+    size: 64Gi
     storageClass: longhorn-ssd
     subPath: ""
 
