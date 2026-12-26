@@ -489,38 +489,32 @@ redis:
 ## for more options see https://github.com/CollaboraOnline/online/tree/master/kubernetes/helm/collabora-online
 ##
 collabora:
-  enabled: false
+  enabled: true
 
-  autoscaling:
-    # enable autocaling, please check collabora README.md first
-    enabled: false
-
+  securityContext:
+    capabilities:
+      add:
+        - SYS_ADMIN
+    appArmorProfile:
+      type: Unconfined
   collabora:
-    ## HTTPS nextcloud domain, if needed
-    aliasgroups: []
-    #   - host: "https://nextcloud.domain:443"
+    aliasgroups:
+      - host: "http://cloud.internal:80"
 
-    # set extra parameters for collabora
-    # you may need to add --o:ssl.termination=true
     extra_params: --o:ssl.enable=false
-
-    ## Specify server_name when the hostname is not reachable directly for
-    # example behind reverse-proxy. example: collabora.domain
-    server_name: null
+    server_name: collabora.internal
 
     existingSecret:
-      # set to true to to get collabora admin credentials from an existin secret
-      # if set, ignores collabora.collabora.username and password
       enabled: false
-      # name of existing Kubernetes Secret with collboara admin credentials
       secretName: ""
-      usernameKey: "username"
-      passwordKey: "password"
+      usernameKey: username
+      passwordKey: password
 
-    # setup admin login credentials, these are ignored if
-    # collabora.collabora.existingSecret.enabled=true
     password: examplepass
     username: admin
+
+  nodeSelector:
+    kubernetes.io/hostname: dell-debian
 
   # setup ingress
   ingress:
@@ -540,7 +534,13 @@ collabora:
     #      - collabora.domain
 
   # see collabora helm README.md for recommended values
-  resources: {}
+  resources:
+    limits:
+      cpu: 1000m
+      memory: 1Gi
+    requests:
+      cpu: 500m
+      memory: 512Mi
 
 ## Cronjob to execute Nextcloud background tasks
 ## ref: https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/background_jobs_configuration.html#cron
